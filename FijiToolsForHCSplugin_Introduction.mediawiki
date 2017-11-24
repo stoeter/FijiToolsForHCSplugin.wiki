@@ -1,0 +1,34 @@
+== Introduction into FijiToolsForHCSplugin ==
+=== Motivation ===
+* ImageJ macro language is very limited in its functionalities.
+* Using Java opens many more functionalities and code available through the [[MacroExtensions for ImageJ|https://imagej.nih.gov/ij/macros/MacroExtensions.txt]].
+* Why not using other scripting languages like Jython or JavaScript?
+** It seems that [[passing array values to the scripting language and back to IJ-macro doesnt work|http://forum.imagej.net/t/returning-arrays-to-ij-macro-language-from-any-other-scripting-language/7811]]
+* Why not moving from IJ-macro language to scripting languages like Jython or JavaScript?
+** Re-writing all the macros already in place is just a lot of effort
+** IJ-macro language is easy to use (start with the recorder!) and fast for developing new scripts
+** Maybe in the future some scripts contributing to Fiji-Tools-for-HCS will be written in other scripting languages!?
+
+=== MacroExtensions ===
+
+=== Limitations ===
+
+=== Usage ===
+
+=== Overcoming the limitations - the workaround ===
+
+to be done...
+
+# Start the macro in Fiji under Plugins-> Tools for HCS->Automated Microscope Tools->Macro CV7000 Z-Projection
+# Select the folder of CV70000 images (.tif; measurement folder!) [[https://github.com/stoeter/Fiji-Tools-for-HCS/blob/master/imagesWiki/Macro_CV7000_Z-Projection_Input.png]]
+# Select or create the folder for result image (z-projections) 
+# Dialog “Image File Filter...” 
+## Leave as default will select only .tif images and will process all files found.
+## Correction images of CV7000 (.tif) containing text "DC_sCMOS #" or "SC_BP" are automatically removed. 
+## Optionally specify the image file extension.
+## Define text that should be searched in the file path.
+## Specify what should be dont if this text is found in path
+### no filtering: nothing will be done
+### exclude: file containing this text will be excluded from all files found
+### include: only file are processed that contain this text
+
