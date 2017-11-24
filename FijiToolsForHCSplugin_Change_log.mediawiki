@@ -1,0 +1,11 @@
+== Change Log ==
+
+=== Known Issues ===
+* Passing arrays back to the IJ-macro language it not possible, see [[here|http://forum.imagej.net/t/macroextension-interface-returning-arrays/7717]]
+* Regex matcher will work differently from Java side and will not be implemented / work in the same way as thebunch of macro functions 
+
+=== Code ===
+The Java code you can find [[here|https://github.com/stoeter/FijiToolsForHCSplugin/blob/master/src/main/java/de/mpicbg/tds/FijiToolsForHCSplugin.java]]. 
+
+=== Latest changes ===
+* 0.3.0 - initial release -24-11-2017: initial release with 3 funtions. getNumberToString and saveLog will work in the same/similar way as the macro functions, and getRegexMatchesFromArray will replace several other macro functions. None of them are replaced in any macor yet.
