@@ -1,6 +1,6 @@
 == Introduction into FijiToolsForHCSplugin ==
 === Motivation ===
-* ImageJ macro language is very limited in its functionalities.
+* ImageJ macro language is limited in its functionalities.
 * Using Java opens many more functionalities and code available through the [[MacroExtensions for ImageJ|https://imagej.nih.gov/ij/macros/MacroExtensions.txt]].
 * Why not using other scripting languages like Jython or JavaScript?
 ** It seems that [[passing array values to the scripting language and back to IJ-macro doesnt work|http://forum.imagej.net/t/returning-arrays-to-ij-macro-language-from-any-other-scripting-language/7811]]
@@ -10,25 +10,33 @@
 ** Maybe in the future some scripts contributing to Fiji-Tools-for-HCS will be written in other scripting languages!?
 
 === MacroExtensions ===
+The MacroExtensions FijiToolsForHCSplugin are available with the update site TDS of the Fiji-Tools-for-HCS ([[installation|https://github.com/stoeter/FijiToolsForHCSplugin/wiki#installation]]).
+The MacroExtensions must be called once in the IJ-macro using the run command:
+<pre> <nowiki>run("Fiji-Tools-for-HCS-plugin");
+</pre>
+Then the functions are available and can be called using the Ext command, e.g.:
+<pre> <nowiki>Ext.myCoolJavaFunction(stringParameter, numberParameter, arrayParameter);
+</pre>
+The functions can accept parameters of the type string, number oder array. Some function also pass back parameters / variables from Java to the IJ-macro language. These parameters are by definition of type string or number, both on Java side as array of length one.
+
+<br>
+For listing all available functions use:  
+<pre> <nowiki>Ext.getMacroExtensionNames();
+</pre>
+For a complete list of functions [[see here||https://github.com/stoeter/FijiToolsForHCSplugin/wiki/FijiToolsForHCSplugin_Functions]] 
+For logging the plugin version use:  
+<pre> <nowiki>Ext.getMacroExtensionVersion();
+</pre>
+
+=== Examples ===
+There is an example macro within the Fiji-Tools-for-HCS which calls functions and has some explanations on how to use the FijiToolsForHCSplugin. You can just call it from Fiji > Plugins > Fiji-Tools-for-HCS > Development > Macro_Test_MacroExtensions. The code you can also find [[here||https://github.com/stoeter/Fiji-Tools-for-HCS/blob/master/Development/Macro_Test_MacroExtensions.ijm]].
 
 === Limitations ===
-
-=== Usage ===
+There are limitations of the ImageJ-macro language and the use of the MacorExtension interface. Arrays cannot be given back from Java to the IJ-macro language ([[see here|http://forum.imagej.net/t/macroextension-interface-returning-arrays/7717]]). Maybe at some point this limitation will be overcome, but this needs an update of core classes of ImageJ itself.
 
 === Overcoming the limitations - the workaround ===
-
-to be done...
-
-# Start the macro in Fiji under Plugins-> Tools for HCS->Automated Microscope Tools->Macro CV7000 Z-Projection
-# Select the folder of CV70000 images (.tif; measurement folder!) [[https://github.com/stoeter/Fiji-Tools-for-HCS/blob/master/imagesWiki/Macro_CV7000_Z-Projection_Input.png]]
-# Select or create the folder for result image (z-projections) 
-# Dialog “Image File Filter...” 
-## Leave as default will select only .tif images and will process all files found.
-## Correction images of CV7000 (.tif) containing text "DC_sCMOS #" or "SC_BP" are automatically removed. 
-## Optionally specify the image file extension.
-## Define text that should be searched in the file path.
-## Specify what should be dont if this text is found in path
-### no filtering: nothing will be done
-### exclude: file containing this text will be excluded from all files found
-### include: only file are processed that contain this text
-
+Since strings can be given back to the IJ-macro language one can concatenate string or number arrays on the Java side into a single string using a defined delimiter. This string can be then returned to IJ-macro language even if it is millions of characters long and split again into array values by using the command split:
+<pre> <nowiki>myArray = split(myArrayAsSingleString, "\t");
+</pre>
+and the definded delimiter, e.g. here a TAB ("\t").
+Assembly of the single string on Java side takes a little bit of time if the array has thousands or more elements, howewer the split command doenst take time. 
