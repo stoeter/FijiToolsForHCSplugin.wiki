@@ -1,10 +1,10 @@
 ## Welcome to the FijiToolsForHCSplugin wiki!
 
 ### Purpose
-This wiki supports the documentation of Fiji plugins that extend the Fiji-Tools-for-HCS. This collection of tools has been created to process and analyse images that are come from automatic microscopes and/or need some automated processing. This page was created by [MPI-CBG](http://mpi-cbg.de) staff [HT-TDS](http://www.mpi-cbg.de/facilities/profiles/ht-tds.html) and is open to host all useful tools in the field of high-content screening (HCS). 
+This wiki supports the documentation of Fiji plugins that extend the toolset called [[Fiji-Tools-for-HCS|https://github.com/stoeter/Fiji-Tools-for-HCS]] ([[here to its wiki|https://github.com/stoeter/Fiji-Tools-for-HCS/wiki]]). This toolset is a collection of scripts has been created to process and analyse images that are come from automatic microscopes and/or need some automated processing. This repository and Wiki page was created by [MPI-CBG](http://mpi-cbg.de) staff [HT-TDS](http://www.mpi-cbg.de/facilities/profiles/ht-tds.html) and is open to host all useful tools in the field of high-content screening (HCS). 
 
 ### Motivation
-Fiji-Tools-for-HCS contain macros written in the ImageJ macro language. This language is easy to use and fast for developing new scritps, however it is very limited in its functionalities. The goal was to use another language with more functionalities and make this code available in the IJ-macro language. Basically the FijiToolsForHCSplugin use the MacroExtensions for ImageJ for this.  
+Fiji-Tools-for-HCS contain macros written in the ImageJ macro language. This language is easy to use and fast for developing new scritps, however it is limited in its functionalities. The goal was to use another language with more functionalities and make this code available in the IJ-macro language. Basically the FijiToolsForHCSplugin uses the MacroExtensions for ImageJ for this.  
 
 ### Installation
 To use the Fiji-Tools-for-HCS you need to install Fiji with the update site 'Fiji-Tools-for-HCS'.<br>
@@ -14,7 +14,7 @@ Installation details [[here...|https://github.com/stoeter/Fiji-Tools-for-HCS/wik
 Currently, the only purpose is to make certain functions available in the macro language and FijiToolsForHCSplugin.jar is the only module so far<br>
  
 **FijiToolsForHCSplugin**
-* [[Introduction|FijiToolsForHCSplugin_Introduction]] (tbd)
+* [[Introduction|FijiToolsForHCSplugin_Introduction]] (in work)
 * [[General functions|FijiToolsForHCSplugin_Functions]] (tbd)
 * [[Regex matches from array|FijiToolsForHCSplugin_Regex_matches_from_array]] (tbd)
 
