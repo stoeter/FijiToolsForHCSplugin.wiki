@@ -8,4 +8,11 @@
 The Java code you can find [[here|https://github.com/stoeter/FijiToolsForHCSplugin/blob/master/src/main/java/de/mpicbg/tds/FijiToolsForHCSplugin.java]]. 
 
 === Latest changes ===
+* 0.3.2 - 28-11-2017
+** new function getFileListAsString
+*** including getFileListHCS function (for internal use)
+**enhancement getRegexMatchesFromArray
+*** option to give optional directory as 3. parameter -> list files replaces array (1.parameter)
+*** regex works now also with pattern without group names -> regex in () as group names
+** small other changes
 * 0.3.0 - initial release -24-11-2017: initial release with 3 funtions. getNumberToString and saveLog will work in the same/similar way as the macro functions, and getRegexMatchesFromArray will replace several other macro functions. None of them are replaced in any macor yet.
