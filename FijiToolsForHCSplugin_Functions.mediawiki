@@ -1,0 +1,79 @@
+== Functions of FijiToolsForHCSplugin ==
+=== How to know about all available functions? ===
+* There are several ways to check which functions are available and how to use them: 
+** Go through this Wiki, this website but also others listed in home... (could be incomplete)
+** Run the macro Fiji > Plugins > Fiji-Tools-for-HCS > Development > Macro_Test_MacroExtensions
+** Have a look at the [[source code|https://github.com/stoeter/FijiToolsForHCSplugin/blob/195392a234fb6fb84fdd411bfe3b0bdb500b3b2a/src/main/java/de/mpicbg/tds/FijiToolsForHCSplugin.java#L49-L56]] - section "ExtensionDescriptor" and also see which parameters are needed...
+** Use the command: 
+<pre> <nowiki>Ext.getMacroExtensionNames();
+</pre>
+in the IJ-macro language to get all functions printed in the log window with number of parameters needed.
+
+=== getNumberToString===
+* Will take a number and will return the number as string with defined digits and length
+* Parameters IN: 
+** NUMBER - the number that will be converted to string
+** NUMBER - number of decimal places
+** NUMBER - length of returned string
+* Parameters OUT:
+** STRING - number as string will be returned to first parameter variable
+
+=== saveLog ===
+* Will save the Log window under the defined file path
+* Parameters IN: 
+** STRING - path (including file name) where to save the log
+* Parameters OUT: none
+
+=== getRegexMatchesFromArray ===
+* Will take a number and will return the number as string with defined digits and length
+* Parameters IN: 
+** ARRAY - the list of strings that should be checked for regex mathes
+** STRING - the regular expression
+** STRING - optional path of a directory, from where files names will be read and used as string list
+* Parameters OUT:
+** STRING - concatenated string with unique matches of the regular expression will be returned to third parameter variable
+* IMPORTANT
+** the concatenated string then needs to be split by delimiter "||" to retrieve arrays of concatenated unique matches
+** concatenated unique matches need to be split bt delimiter "\t" to retrieve array of unique match values
+** first array are concatenated group names of regular expression or the expression itself (see regex examples below)
+* Example code
+<pre> <nowiki>Ext.getRegexMatchesFromArray(myList, myRegexPattern, myRegexResults);
+\\ if myRegexResults is existing folder then myList will be ignored and list of file names of folder will be used
+myRegexResultGroupArray = split(myRegexResults, "||");
+myRegexMatchesArray = split(myRegexGroupArray[1], "\t");
+</pre>
+Regular expresions for CV7000 image files could be like this:
+<pre> <nowiki>regexPattern = "(.*)_([A-P][0-9]{2})_(T[0-9]{4})(F[0-9]{3})(L[0-9]{2})(A[0-9]{2})(Z[0-9]{2})(C[0-9]{2}).tif$";
+regexPattern = "(?<barcode>.*)_(?<well>[A-P][0-9]{2})_(?<timePoint>T[0-9]{4})(?<field>F[0-9]{3})(?<timeLine>L[0-9]{2})(?<action>A[0-9]{2})(?<plane>Z[0-9]{2})(?<channel>C[0-9]{2}).tif$";
+</pre>
+
+=== getFileListAsString ===
+* Will list file names of given directory and return them as concatenated string
+* Parameters IN: 
+** STRING - path to files
+* Parameters OUT:
+** STRING - concatenated string with file names will be returned to first parameter variable
+* IMPORTANT
+** the concatenated string then needs to be split by delimiter "\t" to retrieve array of file names
+** currently this methos is slower than the getFileList(); command from IJ-macro function
+
+=== getMacroExtensionVersion ===
+* Will print the version of FijiToolsForHCSplugin to Log window
+* Parameters IN: none
+* Parameters OUT: none
+
+=== getMacroExtensionNames ===
+* Will print all function names available of FijiToolsForHCSplugin to Log window including number of parameters needed
+* Parameters IN: none
+* Parameters OUT: none
+
+=== testDoubleArray and testStringArray ===
+* These functins are just for testing and development of the MacroExtension interface
+* Parameters IN: 
+** STRING - only for return variable
+** ARRAY - array with NUMBERs or STRINGs
+* Parameters OUT:
+** STRING - concatenated string with numbers or strings will be returned to first parameter variable
+* IMPORTANT
+** the concatenated string then needs to be split by delimiter "\t" to retrieve array of values
+** the numbers have to be parsed one-by-one as floats to get number array (there will be rounding errors due to limited digits) 
