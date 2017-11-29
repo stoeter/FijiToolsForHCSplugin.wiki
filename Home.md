@@ -13,15 +13,15 @@ Installation details [[here...|https://github.com/stoeter/Fiji-Tools-for-HCS/wik
 ### Content Overview
 Currently, the only purpose is to make certain functions available in the macro language and FijiToolsForHCSplugin.jar is the only module so far<br>
  
-**FijiToolsForHCSplugin**
-* [[Introduction|FijiToolsForHCSplugin_Introduction]] (in work)
-* [[General functions|FijiToolsForHCSplugin_Functions]] (tbd)
-* [[Regex matches from array|FijiToolsForHCSplugin_Regex_matches_from_array]] (tbd)
-
-this wiki is still under construction (for quick questions send email to the email address below...)
+### FijiToolsForHCSplugin
+* [[Introduction|FijiToolsForHCSplugin_Introduction]]
+* [[General functions|FijiToolsForHCSplugin_Functions]]
 
 ### Code
 The macros and plugins are hosted here at [[GitHub|https://github.com/stoeter/FijiToolsForHCSplugin.git]] and as .jar at [[ImageJ server|http://sites.imagej.net/TDS/plugins/Scripts/Plugins/Fiji-Tools-for-HCS/]].
+
+### Issues
+Please report bugs and issues [[here|https://github.com/stoeter/FijiToolsForHCSplugin/issues]]...
 
 ### Change log
 The plugins are continously developed.... See [[here|FijiToolsForHCSplugin_Change_log]] was has been changed.
