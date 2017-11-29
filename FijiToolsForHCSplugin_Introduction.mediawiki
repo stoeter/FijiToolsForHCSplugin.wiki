@@ -23,13 +23,13 @@ The functions can accept parameters of the type string, number oder array. Some 
 For listing all available functions use:  
 <pre> <nowiki>Ext.getMacroExtensionNames();
 </pre>
-For a complete list of functions [[see here||https://github.com/stoeter/FijiToolsForHCSplugin/wiki/FijiToolsForHCSplugin_Functions]] 
+For a complete list of functions [[see here|https://github.com/stoeter/FijiToolsForHCSplugin/wiki/FijiToolsForHCSplugin_Functions]] 
 For logging the plugin version use:  
 <pre> <nowiki>Ext.getMacroExtensionVersion();
 </pre>
 
 === Examples ===
-There is an example macro within the Fiji-Tools-for-HCS which calls functions and has some explanations on how to use the FijiToolsForHCSplugin. You can just call it from Fiji > Plugins > Fiji-Tools-for-HCS > Development > Macro_Test_MacroExtensions. The code you can also find [[here||https://github.com/stoeter/Fiji-Tools-for-HCS/blob/master/Development/Macro_Test_MacroExtensions.ijm]].
+There is an example macro within the Fiji-Tools-for-HCS which calls functions and has some explanations on how to use the FijiToolsForHCSplugin. You can just call it from Fiji > Plugins > Fiji-Tools-for-HCS > Development > Macro_Test_MacroExtensions. The code you can also find [[here|https://github.com/stoeter/Fiji-Tools-for-HCS/blob/master/Development/Macro_Test_MacroExtensions.ijm]].
 
 === Limitations ===
 There are limitations of the ImageJ-macro language and the use of the MacorExtension interface. Arrays cannot be given back from Java to the IJ-macro language ([[see here|http://forum.imagej.net/t/macroextension-interface-returning-arrays/7717]]). Maybe at some point this limitation will be overcome, but this needs an update of core classes of ImageJ itself.
