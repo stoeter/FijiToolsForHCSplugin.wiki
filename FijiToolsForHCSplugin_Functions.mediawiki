@@ -25,11 +25,11 @@ in the IJ-macro language to get all functions printed in the log window with num
 * Parameters OUT: none
 
 === getRegexMatchesFromArray ===
-* Will take a number and will return the number as string with defined digits and length
+* Will take an array of strings (e.g. file list, optionally a path and files will be read) and regular expression and will return groups of regex matches as concatenated string
 * Parameters IN: 
 ** ARRAY - the list of strings that should be checked for regex mathes
 ** STRING - the regular expression
-** STRING - optional path of a directory, from where files names will be read and used as string list
+** STRING - optional: path of a directory, from where files names will be read and used as string list
 * Parameters OUT:
 ** STRING - concatenated string with unique matches of the regular expression will be returned to third parameter variable
 * IMPORTANT
@@ -37,25 +37,68 @@ in the IJ-macro language to get all functions printed in the log window with num
 ** concatenated unique matches need to be split bt delimiter "\t" to retrieve array of unique match values
 ** first array are concatenated group names of regular expression or the expression itself (see regex examples below)
 * Example code
-<pre> <nowiki>Ext.getRegexMatchesFromArray(myList, myRegexPattern, myRegexResults);
+<pre><nowiki>Ext.getRegexMatchesFromArray(myList, myRegexPattern, myRegexResults);
 \\ if myRegexResults is existing folder then myList will be ignored and list of file names of folder will be used
 myRegexResultGroupArray = split(myRegexResults, "||");
 myRegexMatchesArray = split(myRegexGroupArray[1], "\t");
 </pre>
 Regular expresions for CV7000 image files could be like this:
-<pre> <nowiki>regexPattern = "(.*)_([A-P][0-9]{2})_(T[0-9]{4})(F[0-9]{3})(L[0-9]{2})(A[0-9]{2})(Z[0-9]{2})(C[0-9]{2}).tif$";
+<pre><nowiki>regexPattern = "(.*)_([A-P][0-9]{2})_(T[0-9]{4})(F[0-9]{3})(L[0-9]{2})(A[0-9]{2})(Z[0-9]{2})(C[0-9]{2}).tif$";
 regexPattern = "(?<barcode>.*)_(?<well>[A-P][0-9]{2})_(?<timePoint>T[0-9]{4})(?<field>F[0-9]{3})(?<timeLine>L[0-9]{2})(?<action>A[0-9]{2})(?<plane>Z[0-9]{2})(?<channel>C[0-9]{2}).tif$";
 </pre>
 
-=== getFileListAsString ===
-* Will list file names of given directory and return them as concatenated string
+=== getFilteredList===
+* Will filter a list of strings for a given text
+* Parameters IN: 
+** ARRAY - list of strings (e.g. file names)
+** STRING - string / term that will be used to filter the list
+** STRING - optional settings (not is use!) and return variable
+** STRING / BOOLEAN - if true, "1" or "display" the filtered list will be displayed in a window
+* Parameters OUT:
+** STRING - concatenated string with filtered strings will be returned to third parameter variable
+* IMPORTANT
+** the concatenated string then needs to be split by delimiter "\t" to retrieve array of strings
+
+=== getFilteredListMultiple===
+* Will filter a list of strings by up to 3 text filters. Works with SetDialogFilter function.
+* Parameters IN: 
+** ARRAY - list of strings (e.g. file names)
+** ARRAY - filter setting concatenated as a list
+** STRING - optional settings (filter type) and return variable
+** STRING / BOOLEAN - if true, "1" or "display" the filtered list will be displayed in a window
+* Parameters OUT:
+** STRING - concatenated string with filtered strings will be returned to third parameter variable
+* IMPORTANT
+** filter settings must look like this:
+*** filterStrings = newArray(".jar","Plugin","Fiji_");
+*** availableFilterTerms = newArray("no filtering", "include", "exclude");
+*** filterTerms = newArray("include", "include", "exclude");
+*** Array.concat(filterStrings, availableFilterTerms, filterTerms); // Array.concat() can be directly the second input parameter  
+** optional settings are:
+*** subsequent (default) with terms "subsequent", false or "0"
+*** subsequent filtering, e.g. file names containing "controls" and "positive" => positive controls, but not negative controls in list!
+*** additional with terms "additional", true, or "1"
+*** additional filtering, e.g. file names containing "H08" and "D04" => H08 and D04 in list
+** the concatenated string then needs to be split by delimiter "\t" to retrieve array of file names
+* Example code
+<pre><nowiki>filterStrings = newArray(".jar","Plugin","Fiji_");
+availableFilterTerms = newArray("no filtering", "include", "exclude");   //dont change this
+filterTerms = newArray("include", "include", "exclude");
+resultStringArray = false;
+Ext.getFilteredListMultiple(myFileList, Array.concat(filterStrings, availableFilterTerms, filterTerms), resultStringArray, "display");
+myFilteredFileList = split(resultStringArray, "\t");
+</pre>
+
+=== getFileListSubfolder ===
+* Will list file path of given directory and its sub-directories and returns them as concatenated string
 * Parameters IN: 
 ** STRING - path to files
 * Parameters OUT:
-** STRING - concatenated string with file names will be returned to first parameter variable
+** STRING - concatenated string with path of files will be returned to first parameter variable
 * IMPORTANT
+** lists file recursively from the subfolder of input path
 ** the concatenated string then needs to be split by delimiter "\t" to retrieve array of file names
-** currently this methos is slower than the getFileList(); command from IJ-macro function
+** currently this method is a bit slower than the getFileList(); command from IJ-macro function
 
 === getMacroExtensionVersion ===
 * Will print the version of FijiToolsForHCSplugin to Log window
