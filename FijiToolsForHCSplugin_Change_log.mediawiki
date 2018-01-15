@@ -8,6 +8,23 @@
 The Java code you can find [[here|https://github.com/stoeter/FijiToolsForHCSplugin/blob/master/src/main/java/de/mpicbg/tds/FijiToolsForHCSplugin.java]]. 
 
 === Latest changes ===
+
+* 0.4.1 - 15-01-2018
+** rename function getFileListSubfolder
+** rewrite getFileListSubfolder
+*** replace array with arrayList
+** new function getFilteredListMultiple
+*** general function getFilteredListMultiple
+
+* 0.4.0 - 11-01-2018
+** replaced array with arraylist in getFilteredList (easier code)
+** new helper function showArray which does same as Build-in function of IJ Array.show();
+*** limitations: only one list / array is possible and window title is mandatory
+
+* 0.3.3 - 09-01-2018
+** bug fix: saveLog now works if image windows are the active window
+** new function: getFilteredList in beta version
+
 * 0.3.2 - 28-11-2017
 ** new function getFileListAsString
 *** including getFileListHCS function (for internal use)
@@ -15,4 +32,5 @@ The Java code you can find [[here|https://github.com/stoeter/FijiToolsForHCSplug
 *** option to give optional directory as 3. parameter -> list files replaces array (1.parameter)
 *** regex works now also with pattern without group names -> regex in () as group names
 ** small other changes
+
 * 0.3.0 - initial release -24-11-2017: initial release with 3 funtions. getNumberToString and saveLog will work in the same/similar way as the macro functions, and getRegexMatchesFromArray will replace several other macro functions. None of them are replaced in any macor yet.
