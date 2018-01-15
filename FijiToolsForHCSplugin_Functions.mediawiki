@@ -1,5 +1,5 @@
-== Functions of FijiToolsForHCSplugin ==
-=== How to know about all available functions? ===
+= Functions of FijiToolsForHCSplugin =
+== How to know about all available functions? ==
 * There are several ways to check which functions are available and how to use them: 
 ** Go through this Wiki, this website but also others listed in home... (could be incomplete)
 ** Run the macro Fiji > Plugins > Fiji-Tools-for-HCS > Development > Macro_Test_MacroExtensions
@@ -9,6 +9,7 @@
 </pre>
 in the IJ-macro language to get all functions printed in the log window with number of parameters needed.
 
+== Functions ==
 === getNumberToString===
 * Will take a number and will return the number as string with defined digits and length
 * Parameters IN: 
